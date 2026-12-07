@@ -1642,7 +1642,7 @@ function irAPeliSlider365(id){
 try{
 var p = (typeof peliculas365Data!=='undefined') ? peliculas365Data.find(function(x){return x.id===id;}) : null;
 if(p){
-currentPeli365 = p;
+currentPeli365 = p; if(p.id===41){ chachaCapActual=1; } setTimeout(renderChachaCaps,50);
 var ifr=document.getElementById('pev-iframe');
 if(ifr) ifr.src=p.src;
 var tt=document.getElementById('pev-current-title');
@@ -4725,7 +4725,51 @@ document.addEventListener('DOMContentLoaded', ()=>{ try{ initHeroSlider(); }catc
             <iframe id="pev-iframe" src="https://ok.ru/videoembed/17375972756027?nochat=1" allow="autoplay; fullscreen" allowfullscreen></iframe>
           </div>
         </div>
-        <div style="margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <style id="chacha-responsive-fix">
+          #view-peliculas-en-vivo-365{overflow-x:hidden !important}
+          #view-peliculas-en-vivo-365 .pev-player-wrap{width:100% !important;max-width:1640px !important;box-sizing:border-box !important}
+          #view-peliculas-en-vivo-365 .pev-grid{grid-template-columns:minmax(0,1fr) 380px !important}
+          #view-peliculas-en-vivo-365 .pev-grid>div{min-width:0 !important;max-width:100% !important}
+          #view-peliculas-en-vivo-365 .pev-grid>div *{max-width:100%}
+          #view-peliculas-en-vivo-365 #pev-current-title{overflow-wrap:break-word !important;word-break:break-word !important;line-height:1.25 !important}
+          #chacha-caps{width:100% !important;max-width:100% !important;box-sizing:border-box !important;overflow:hidden !important}
+          #chacha-caps *{box-sizing:border-box !important}
+          #chacha-caps-track{width:100% !important;max-width:100% !important;overflow-x:auto !important;overflow-y:hidden !important}
+          #chacha-caps-track button{flex:0 0 auto !important}
+          @media(max-width:1024px){
+            #view-peliculas-en-vivo-365 .pev-grid{grid-template-columns:minmax(0,1fr) !important;gap:14px !important}
+            #view-peliculas-en-vivo-365 .pev-player-wrap{padding:12px !important}
+          }
+          @media(max-width:768px){
+            #chacha-caps{padding:12px !important;border-radius:14px !important}
+            #chacha-caps .chacha-head{flex-direction:column !important;align-items:stretch !important}
+            #chacha-toggle{width:100% !important;text-align:center}
+            #chacha-caps-track button{min-width:104px !important;max-width:140px}
+          }
+          @media(max-width:420px){
+            #view-peliculas-en-vivo-365 .pev-player-wrap{padding:8px !important}
+            #chacha-caps{padding:10px !important}
+            #chacha-caps-track{gap:8px !important}
+            #chacha-caps-track button{min-width:96px !important;padding:8px 10px !important}
+          }
+        </style>
+        <!-- ===== CAPITULOS EL AMOR ES COMO EL CHA CHA CHA - DESLIZANTE ===== -->
+        <div id="chacha-caps" style="display:none;margin-top:14px;width:100%;max-width:100%;box-sizing:border-box;border-radius:18px;padding:14px;background:linear-gradient(135deg,rgba(255,215,0,.10),rgba(255,0,90,.10),rgba(0,180,255,.08));border:2px solid #FFD700;box-shadow:0 10px 30px rgba(0,0,0,.45);position:relative;overflow:hidden">
+          <div class="chacha-head" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;min-width:0">
+            <div style="min-width:0;flex:1 1 200px">
+              <div style="font-size:11px;letter-spacing:2px;font-weight:900;color:#FFD700">🎬 SERIE • ROMANCE • 365Perú</div>
+              <div style="font-size:clamp(16px,4.5vw,20px);font-weight:900;line-height:1.15;color:#fff;margin-top:4px;overflow-wrap:break-word;word-break:break-word">El Amor Es Como El Cha Cha Cha</div>
+              <div style="font-size:12px;color:#ffd6e7;margin-top:4px">Mira todos los capítulos aquí mismo • Toca un capítulo y se reproduce arriba</div>
+            </div>
+            <button id="chacha-toggle" onclick="toggleChachaCaps()" style="flex-shrink:0;background:linear-gradient(135deg,#FFD700,#ff8a00);color:#000;border:none;border-radius:999px;padding:10px 16px;font-weight:900;font-size:12px;cursor:pointer;box-shadow:0 4px 14px rgba(255,180,0,.45)">▶ Ver capítulos ▾</button>
+          </div>
+          <div id="chacha-caps-body" style="max-height:0;overflow:hidden;transition:max-height .45s ease">
+            <div style="font-size:11px;letter-spacing:1px;font-weight:900;color:#7dd3fc;margin:14px 0 8px">✦ ELIGE TU CAPÍTULO • DESLIZA →</div>
+            <div id="chacha-caps-track" style="display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch"></div>
+            <div id="chacha-caps-now" style="font-size:12px;color:rgba(255,255,255,.75)">Reproduciendo: <b style="color:#FFD700">Capítulo 1</b></div>
+          </div>
+        </div>
+        <div style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;max-width:100%;box-sizing:border-box">
           <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center"><div style="width:32px;height:32px;border-radius:8px;background:rgba(255,215,0,.15);border:1px solid rgba(255,215,0,.2);display:grid;place-items:center">⚡</div><div><div style="font-size:10px;letter-spacing:1px;color:rgba(255,255,255,.4)">VELOCIDAD</div><div style="font-size:12px;font-weight:800">Ultra rápida • Sin lag</div></div></div>
           <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center"><div style="width:32px;height:32px;border-radius:8px;background:rgba(229,9,20,.15);border:1px solid rgba(229,9,20,.2);display:grid;place-items:center">🎥</div><div><div style="font-size:10px;letter-spacing:1px;color:rgba(255,255,255,.4)">CALIDAD</div><div style="font-size:12px;font-weight:800">Full HD • Sonido pro</div></div></div>
           <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center"><div style="width:32px;height:32px;border-radius:8px;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.2);display:grid;place-items:center">✨</div><div><div style="font-size:10px;letter-spacing:1px;color:rgba(255,255,255,.4)">DISEÑO</div><div style="font-size:12px;font-weight:800">Premium 2026</div></div></div>
@@ -4808,6 +4852,46 @@ const peliculas365Data = [ {id:42,title:"La Nueva Focker",src:"https://ok.ru/vid
 {id:29,title:"Salida 8",src:"https://morencius.com/embed/h3b9kabe1a6v",tag:"Thriller"},
 {id:30,title:"Predator 2026",src:"https://morencius.com/embed/lfx29up48bpk",tag:"Estreno"}
 ];
+const chachaCaps=[
+{id:1,label:'Capítulo 1',sub:'Parte 1 • Inicio',src:'https://ok.ru/videoembed/17377112558139?nochat=1'},
+{id:2,label:'Capítulo 2',sub:'Parte 2',src:'https://ok.ru/videoembed/2563205892643?nochat=1'},
+{id:3,label:'Capítulo 3',sub:'Parte 3',src:'https://ok.ru/videoembed/9156993616605?nochat=1'},
+{id:4,label:'Capítulo 4',sub:'Parte 4',src:'https://ok.ru/videoembed/9156995189469?nochat=1'},
+{id:5,label:'Capítulo 5',sub:'Parte 5',src:'https://ok.ru/videoembed/9156995582685?nochat=1'},
+{id:6,label:'Capítulo 6',sub:'Parte 6',src:'https://ok.ru/videoembed/9156995648221?nochat=1'},
+{id:7,label:'Capítulo 7',sub:'Parte 7',src:'https://ok.ru/videoembed/9156995844829?nochat=1'},
+{id:8,label:'Capítulo 8',sub:'Parte 8',src:'https://ok.ru/videoembed/9156995910365?nochat=1'},
+{id:9,label:'Capítulo 9',sub:'Parte 9 • Final',src:'https://ok.ru/videoembed/9156996041437?nochat=1'}];
+let chachaCapActual=1; let chachaCapsAbierto=false;
+function renderChachaCaps(){
+  const box=document.getElementById('chacha-caps'); if(!box) return;
+  const esChacha = currentPeli365 && currentPeli365.id===41;
+  box.style.display = esChacha ? 'block' : 'none';
+  if(!esChacha) return;
+  const track=document.getElementById('chacha-caps-track'); if(!track) return;
+  const colores=['#FFD700','#ff4d8d','#38bdf8','#a78bfa','#34d399','#fb923c','#f472b6','#22d3ee','#facc15'];
+  track.innerHTML = chachaCaps.map((c,i)=>{
+    const act = c.id===chachaCapActual;
+    return '<button onclick="selectChachaCap('+c.id+')" style="flex:0 0 auto;scroll-snap-align:start;min-width:104px;text-align:left;cursor:pointer;border-radius:14px;padding:10px 12px;border:2px solid '+(act?'#FFD700':'rgba(255,255,255,.15)')+';background:'+(act?'linear-gradient(135deg,#FFD700,#ff8a00)':'rgba(255,255,255,.06)')+';color:'+(act?'#000':'#fff')+'"><div style="font-size:10px;font-weight:900;letter-spacing:1px;color:'+(act?'#000':colores[i])+'">▶ '+c.label.toUpperCase()+'</div><div style="font-size:12px;font-weight:900;margin-top:4px">'+c.sub+'</div><div style="font-size:10px;opacity:.7;margin-top:2px">'+(act?'● Reproduciendo':'Toca para ver')+'</div></button>';
+  }).join('');
+  const now=document.getElementById('chacha-caps-now'); if(now) now.innerHTML='Reproduciendo: <b style="color:#FFD700">Capítulo '+chachaCapActual+' • El Amor Es Como El Cha Cha Cha</b>';
+}
+function toggleChachaCaps(){
+  chachaCapsAbierto=!chachaCapsAbierto;
+  const body=document.getElementById('chacha-caps-body'); const btn=document.getElementById('chacha-toggle');
+  if(body) body.style.maxHeight = chachaCapsAbierto ? '280px' : '0';
+  if(btn) btn.textContent = chachaCapsAbierto ? '✕ Ocultar capítulos ▴' : '▶ Ver capítulos ▾';
+}
+function selectChachaCap(n){
+  const c=chachaCaps.find(x=>x.id===n); if(!c) return;
+  chachaCapActual=n; chachaCapsAbierto=true;
+  const body=document.getElementById('chacha-caps-body'); if(body) body.style.maxHeight='280px';
+  const btn=document.getElementById('chacha-toggle'); if(btn) btn.textContent='✕ Ocultar capítulos ▴';
+  const iframe=document.getElementById('pev-iframe'); if(iframe){ iframe.style.display=''; iframe.src=c.src; }
+  const t=document.getElementById('pev-current-title'); if(t) t.innerHTML='El Amor Es Como El Cha Cha Cha • Capítulo '+n+' <span class="pev-nuevo">✦ NUEVO</span>';
+  renderChachaCaps();
+  document.getElementById('pev-player-wrap')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
 let currentPeli365 = peliculas365Data[0];
 function renderPeliculas365List(filter=''){
   const listEl = document.getElementById('pev-list');
@@ -4872,7 +4956,7 @@ function goInicioPeliculas365(){
 document.addEventListener('DOMContentLoaded',()=>{
   const s = document.getElementById('pev-search');
   if(s) s.addEventListener('input',(e)=>renderPeliculas365List(e.target.value));
-  renderPeliculas365List('');
+  renderPeliculas365List(''); renderChachaCaps();
 });
 window.addEventListener('popstate',()=>{
   const el = document.getElementById('view-peliculas-en-vivo-365');
