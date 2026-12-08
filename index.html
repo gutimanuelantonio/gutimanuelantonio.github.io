@@ -1722,8 +1722,20 @@ var autoServPeli=null;function iniciarAutoServPeli(){pararAutoServPeli();autoSer
   #segundo-bloque-peliculas-365 .prb-player-wrap{top:0 !important}
 }
 
+
+/* COVER VER PELICULAS - SOLO ESTE BLOQUE */
+#prb-cover-365{max-width:1600px;margin:0 auto;padding:0 16px 14px;text-align:center}
+#prb-cover-365 h3{margin:0 0 12px;color:#fff;font-family:Poppins,sans-serif;font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:.5px}
+#prb-cover-365 h3 span{color:#E50914}
+.prb-ver-btn-365{display:inline-flex;align-items:center;gap:10px;background:#39ff14;color:#000;border:3px solid #ccff00;padding:14px 30px;border-radius:999px;font-size:17px;font-weight:900;cursor:pointer;animation:prbBlink365 1s infinite;box-shadow:0 0 18px #39ff14,0 0 45px #ccff00,0 0 70px rgba(57,255,20,.6)}
+@keyframes prbBlink365{0%,100%{opacity:1;transform:scale(1);box-shadow:0 0 18px #39ff14,0 0 45px #ccff00}50%{opacity:.55;transform:scale(1.05);box-shadow:0 0 30px #39ff14,0 0 70px #ccff00}}
+#prb-body-365{display:none}
+#prb-body-365.prb-open-365{display:block;animation:prbSlide365 .5s ease}
+@keyframes prbSlide365{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
 </style>
-<div style="max-width:1600px;margin:0 auto;padding:0 16px;">
+<div id="prb-cover-365"><h3>🎬 <span>Ver Películas</span></h3><button class="prb-ver-btn-365" id="prb-btn-365" onclick="prbToggle365()">▶ Haz click aquí</button></div>
+
+<div id="prb-body-365" style="max-width:1600px;margin:0 auto;padding:0 16px;">
   <!-- HEADER PELICULAS -->
   <div style="display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:12px;margin-bottom:18px">
     <div>
@@ -1823,6 +1835,15 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(document.getElementById('prb-cats')){renderCats(); renderList(''); document.getElementById('prb-search').addEventListener('input',e=>renderList(e.target.value));}
 });
 </script>
+<script>
+function prbToggle365(){
+  var body=document.getElementById('prb-body-365');
+  var btn=document.getElementById('prb-btn-365');
+  var abierto=body.classList.toggle('prb-open-365');
+  if(abierto){ btn.innerHTML='▲ Ocultar películas'; body.scrollIntoView({behavior:'smooth',block:'start'}); }
+  else{ btn.innerHTML='▶ Haz click aquí'; }
+}
+</script>
 </section>
 <!-- ===== FIN SEGUNDO BLOQUE ===== -->
 
@@ -1898,8 +1919,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 </style>
 <div class="ev-wrap">
   <div class="ev-head">
-    <div><h2>⚽ Eventos de Hoy <span>• 365Perú</span></h2><p>Domingo, 06 de diciembre de 2026 · Haz clic en un evento para ver sus canales y reproducirlo.</p></div>
-    <div class="ev-pill"><b>70 eventos · Hoy</b><i>🟢 En vivo / Pronto</i></div>
+    <div><h2>⚽ Eventos de Hoy <span>• 365Perú</span></h2><p>Martes, 08 de diciembre de 2026 · Haz clic en un evento para ver sus canales y reproducirlo.</p></div>
+    <div class="ev-pill"><b>16 eventos · Hoy</b><i>🟢 En vivo / Pronto</i></div>
   </div>
   <div class="ev-marquee" aria-label="Ligas que se transmiten hoy">
     <div class="ev-track" id="ev-track"></div>
@@ -1943,84 +1964,22 @@ const evLeagues=[
   {n:"NFL",c:"l-col",i:"NFL"}
 ];
 const evData=[
-   {t:"04:15",liga:"F2",cat:"F2",teams:"GP de Abu Dhabi · Carrera Principal",s:'EN VIVO',ch:[{n:"ESPN 2",u:"https://streamxhd1.com/live1.php?stream=espn2"}]},
-   {t:"06:30",liga:"Serie A",cat:"Fútbol",teams:"Genoa vs Torino",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney1"},{n:"ESPN 3",u:"https://streamxhd1.com/live1.php?stream=espn3"},{n:"ESPN 2 AR",u:"https://streamxhd1.com/live1.php?stream=espn2ar"}]},
-   {t:"07:00",liga:"Championship",cat:"Fútbol",teams:"Burnley vs Preston North End",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney2"},{n:"ESPN 7",u:"https://streamxhd1.com/live1.php?stream=espn7"}]},
-   {t:"07:15",liga:"FA Cup",cat:"Fútbol",teams:"Salisbury vs Blackpool",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney3"}]},
-   {t:"07:30",liga:"2. Bundesliga",cat:"Fútbol",teams:"St. Pauli vs Heidenheim",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney4"}]},
-   {t:"07:30",liga:"2. Bundesliga",cat:"Fútbol",teams:"Wolfsburg vs Magdeburg",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney5"}]},
-   {t:"07:30",liga:"2. Bundesliga",cat:"Fútbol",teams:"Darmstadt vs Eintracht Braunschweig",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney6"}]},
-   {t:"08:00",liga:"Superliga Turquía",cat:"Fútbol",teams:"Besiktas vs Samsunspor",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney10"},{n:"ESPN 6",u:"https://streamxhd1.com/live1.php?stream=espn6"},{n:"FOX Sports 3 AR",u:"https://streamxhd1.com/live1.php?stream=fox3ar"}]},
-   {t:"08:00",liga:"LaLiga",cat:"Fútbol",teams:"Osasuna vs Elche",s:'PRONTO',ch:[{n:"DSports",u:"https://streamxhd1.com/live1.php?stream=dsports"},{n:"ESPN Deportes",u:"https://streamxhd1.com/live1.php?stream=espndeportes"},{n:"ESPN +",u:"https://streamxhd1.com/live1.php?stream=espnplus1"}]},
-   {t:"08:00",liga:"LaLiga Hypermotion",cat:"Fútbol",teams:"Celta Fortuna vs Mallorca",s:'PRONTO',ch:[{n:"LaLiga Hypermotion",u:"https://streamxhd1.com/live1.php?stream=laligahypermotion"}]},
-   {t:"08:00",liga:"F1",cat:"F1",teams:"GP de Abu Dhabi · Carrera Principal",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney7"},{n:"FOX Sports 1 AR",u:"https://streamxhd1.com/live1.php?stream=fox1ar"},{n:"Sportv 3 BR",u:"https://streamxhd1.com/live1.php?stream=sporttvbr3"},{n:"DAZN F1",u:"https://streamxhd1.com/live1.php?stream=daznf1"}]},
-   {t:"08:00",liga:"F1",cat:"F1",teams:"GP de Abu Dhabi · Carrera Principal | Cámara Hamilton",s:'PRONTO',ch:[{n:"Disney",u:"https://streamxhd1.com/live1.php?stream=disney8"}]},
-   {t:"08:00",liga:"F1",cat:"F1",teams:"GP de Abu Dhabi · Carrera Principal | Cámara Colapinto",s:'PRONTO',ch:[{n:"Disney",u:"https://streamxhd1.com/live1.php?stream=disney9"}]},
-   {t:"08:30",liga:"Eredivisie",cat:"Fútbol",teams:"Ajax vs Utrecht",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney11"},{n:"ESPN 3",u:"https://streamxhd1.com/live1.php?stream=espn3"}]},
-   {t:"08:30",liga:"Eredivisie",cat:"Fútbol",teams:"Go Ahead Eagles vs Twente",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney12"}]},
-   {t:"09:00",liga:"Serie A",cat:"Fútbol",teams:"Lazio vs Atalanta",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney15"}]},
-   {t:"09:00",liga:"Premier League",cat:"Fútbol",teams:"Everton vs Fulham",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney13"},{n:"ESPN",u:"https://streamxhd1.com/live1.php?stream=espn"},{n:"ESPN AR",u:"https://streamxhd1.com/live1.php?stream=espnar"}]},
-   {t:"09:00",liga:"Premier League",cat:"Fútbol",teams:"Newcastle vs Sunderland",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney14"},{n:"Universo",u:"https://streamxhd1.com/live1.php?stream=universo"}]},
-   {t:"09:00",liga:"Ligue 1",cat:"Fútbol",teams:"Troyes vs Lyon",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney16"},{n:"ESPN 4",u:"https://streamxhd1.com/live1.php?stream=espn4"}]},
-   {t:"09:30",liga:"FA Cup",cat:"Fútbol",teams:"AFC Fylde vs Luton Town",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney18"}]},
-   {t:"09:30",liga:"Bundesliga",cat:"Fútbol",teams:"Schalke 04 vs Borussia Dortmund",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney17"},{n:"ESPN 2",u:"https://streamxhd1.com/live1.php?stream=espn2"},{n:"Telemundo",u:"https://streamxhd1.com/live1.php?stream=telemundo"}]},
-   {t:"10:00",liga:"Liga Chile",cat:"Fútbol",teams:"Universidad de Concepción vs Universidad Católica",s:'PRONTO',ch:[{n:"TNT Sports Chile",u:"https://streamxhd1.com/live1.php?stream=tntsportschile"}]},
-   {t:"10:15",liga:"LaLiga",cat:"Fútbol",teams:"Athletic Club vs Real Madrid",s:'PRONTO',ch:[{n:"Dsports Global",u:"https://streamxhd.click/channel/?id=dsports"},{n:"DSports",u:"https://streamxhd1.com/live1.php?stream=dsports"},{n:"Dsports PE",u:"https://streamxhd1.com/live1.php?stream=dsportspe"},{n:"ESPN Deportes",u:"https://streamxhd1.com/live1.php?stream=espndeportes"},{n:"ESPN +",u:"https://streamxhd1.com/live1.php?stream=espnplus2"},{n:"Premier Sports 1 Global",u:"https://streamxhd.click/channel/?id=ps1"}]},
-   {t:"10:15",liga:"LaLiga Hypermotion",cat:"Fútbol",teams:"Castellón vs Almería",s:'PRONTO',ch:[{n:"LaLiga Hypermotion",u:"https://streamxhd1.com/live1.php?stream=laligahypermotion"}]},
-   {t:"10:30",liga:"FA Cup",cat:"Fútbol",teams:"Crewe Alexandra vs Plymouth Argyle",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney19"}]},
-   {t:"11:00",liga:"Superliga Turquía",cat:"Fútbol",teams:"Trabzonspor vs Corum FK",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney20"},{n:"ESPN 7",u:"https://streamxhd1.com/live1.php?stream=espn7"}]},
-   {t:"11:15",liga:"Ligue 1",cat:"Fútbol",teams:"Rennes vs Brest",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney21"}]},
-   {t:"11:30",liga:"Premier League",cat:"Fútbol",teams:"Tottenham vs Arsenal",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney23"},{n:"ESPN",u:"https://streamxhd1.com/live1.php?stream=espn"},{n:"ESPN AR",u:"https://streamxhd1.com/live1.php?stream=espnar"},{n:"Telemundo",u:"https://streamxhd1.com/live1.php?stream=telemundo"}]},
-   {t:"11:30",liga:"Bundesliga",cat:"Fútbol",teams:"Elversberg vs Stuttgart",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney22"}]},
-   {t:"12:00",liga:"Serie A",cat:"Fútbol",teams:"Juventus vs Udinese",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney24"},{n:"ESPN 2",u:"https://streamxhd1.com/live1.php?stream=espn2"},{n:"ESPN 2 AR",u:"https://streamxhd1.com/live1.php?stream=espn2ar"}]},
-   {t:"12:00",liga:"MLS",cat:"Fútbol",teams:"Charlotte FC vs FC Cincinnati",s:'PRONTO',ch:[{n:"Apple TV Español",u:"https://streamxhd1.com/live1.php?stream=appletv1"}]},
-   {t:"12:30",liga:"FA Cup",cat:"Fútbol",teams:"Plymouth Parkway vs Barnet",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney25"}]},
-   {t:"12:30",liga:"LaLiga",cat:"Fútbol",teams:"Getafe vs Valencia",s:'PRONTO',ch:[{n:"DSports 2",u:"https://streamxhd1.com/live1.php?stream=dsports2"},{n:"ESPN Deportes",u:"https://streamxhd1.com/live1.php?stream=espndeportes"},{n:"ESPN +",u:"https://streamxhd1.com/live1.php?stream=espnplus3"}]},
-   {t:"12:30",liga:"LaLiga Hypermotion",cat:"Fútbol",teams:"Sporting Gijón vs Granada",s:'PRONTO',ch:[{n:"LaLiga Hypermotion",u:"https://streamxhd1.com/live1.php?stream=laligahypermotion"}]},
-   {t:"12:30",liga:"LaLiga Hypermotion",cat:"Fútbol",teams:"Ceuta vs Albacete",s:'PRONTO',ch:[{n:"LaLiga Hypermotion 2",u:"https://streamxhd1.com/live1.php?stream=laligahypermotion2"}]},
-   {t:"13:00",liga:"NFL",cat:"NFL",teams:"San Francisco 49ers vs New York Giants",s:'PRONTO',ch:[{n:"ESPN 5",u:"https://streamxhd1.com/live1.php?stream=espn5"}]},
-   {t:"13:00",liga:"NFL",cat:"NFL",teams:"Cincinnati Bengals vs Cleveland Browns",s:'PRONTO',ch:[{n:"ESPN 7",u:"https://streamxhd1.com/live1.php?stream=espn7"}]},
-   {t:"14:00",liga:"Copa Brasil",cat:"Fútbol",teams:"Grêmio vs Palmeiras | Final",s:'PRONTO',ch:[{n:"DSports",u:"https://streamxhd1.com/live1.php?stream=dsports"},{n:"Sportv BR",u:"https://streamxhd1.com/live1.php?stream=sporttvbr1"},{n:"Premiere",u:"https://streamxhd1.com/live1.php?stream=premiere"},{n:"Prime Video",u:"https://streamxhd1.com/live1.php?stream=amazon1"},{n:"FOX Deportes USA",u:"https://streamxhd1.com/live1.php?stream=fox_deportes_usa"}]},
-   {t:"14:00",liga:"Liga Ecuador",cat:"Fútbol",teams:"Deportivo Cuenca vs Delfín",s:'PRONTO',ch:[{n:"Zapping Sports",u:"https://streamxhd1.com/live1.php?stream=zapping_ec"}]},
-   {t:"14:00",liga:"Liga Ecuador",cat:"Fútbol",teams:"Técnico Universitario vs Orense",s:'PRONTO',ch:[{n:"Evento 1",u:"https://streamxhd1.com/live1.php?stream=evento1"}]},
-   {t:"14:45",liga:"Serie A",cat:"Fútbol",teams:"AC Milan vs Parma",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney26"},{n:"Telemundo",u:"https://streamxhd1.com/live1.php?stream=telemundo"}]},
-   {t:"14:45",liga:"Ligue 1",cat:"Fútbol",teams:"Olympique Marsella vs Nice",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney27"}]},
-   {t:"15:00",liga:"LaLiga",cat:"Fútbol",teams:"Atlético Madrid vs Real Betis",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney28"},{n:"ESPN 2",u:"https://streamxhd1.com/live1.php?stream=espn2"},{n:"ESPN 2 AR",u:"https://streamxhd1.com/live1.php?stream=espn2ar"},{n:"ESPN Deportes",u:"https://streamxhd1.com/live1.php?stream=espndeportes"},{n:"ESPN +",u:"https://streamxhd1.com/live1.php?stream=espnplus4"},{n:"Premier Sports 1 Global",u:"https://streamxhd.click/channel/?id=ps1"}]},
-   {t:"15:00",liga:"LaLiga Hypermotion",cat:"Fútbol",teams:"Girona vs Real Valladolid",s:'PRONTO',ch:[{n:"LaLiga Hypermotion",u:"https://streamxhd1.com/live1.php?stream=laligahypermotion"}]},
-   {t:"15:30",liga:"MLS",cat:"Fútbol",teams:"FC Dallas vs St. Louis City",s:'PRONTO',ch:[{n:"Apple TV Español",u:"https://streamxhd1.com/live1.php?stream=appletv2"},{n:"FOX Deportes USA",u:"https://streamxhd1.com/live1.php?stream=fox_deportes_usa"}]},
-   {t:"15:30",liga:"NBA",cat:"NBA",teams:"Phoenix Suns vs Houston Rockets",s:'PRONTO',ch:[{n:"NBA League Pass 1",u:"https://streamxhd1.com/live1.php?stream=nba1"}]},
-   {t:"16:00",liga:"Liga Chile",cat:"Fútbol",teams:"Cobresal vs Colo Colo",s:'PRONTO',ch:[{n:"TNT Sports Chile",u:"https://streamxhd1.com/live1.php?stream=tntsportschile"}]},
-   {t:"16:00",liga:"Liga Chile",cat:"Fútbol",teams:"Universidad de Chile vs Unión La Calera",s:'PRONTO',ch:[{n:"HBO Max 1",u:"https://streamxhd1.com/live1.php?stream=max1"}]},
-   {t:"16:00",liga:"Liga Chile",cat:"Fútbol",teams:"O'Higgins vs Coquimbo Unido",s:'PRONTO',ch:[{n:"HBO Max 2",u:"https://streamxhd1.com/live1.php?stream=max2"}]},
-   {t:"16:05",liga:"NFL",cat:"NFL",teams:"Miami Dolphins vs Denver Broncos",s:'PRONTO',ch:[{n:"ESPN 7",u:"https://streamxhd1.com/live1.php?stream=espn7"}]},
-   {t:"16:25",liga:"NFL",cat:"NFL",teams:"Buffalo Bills vs New England Patriots",s:'PRONTO',ch:[{n:"ESPN 5",u:"https://streamxhd1.com/live1.php?stream=espn5"}]},
-   {t:"16:30",liga:"Liga Ecuador",cat:"Fútbol",teams:"Barcelona SC vs Macará",s:'PRONTO',ch:[{n:"Zapping Sports",u:"https://streamxhd1.com/live1.php?stream=zapping_ec"}]},
-   {t:"17:00",liga:"Copa Paraguay",cat:"Fútbol",teams:"Sol de América vs Deportivo Recoleta",s:'PRONTO',ch:[{n:"Tigo Sports 1",u:"https://streamxhd1.com/live1.php?stream=tigo1"}]},
-   {t:"17:00",liga:"Liga Uruguay",cat:"Fútbol",teams:"Peñarol vs Liverpool",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney29"}]},
-   {t:"17:00",liga:"Liga Argentina",cat:"Fútbol",teams:"River Plate vs Independiente",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney30"},{n:"ESPN Premium",u:"https://streamxhd1.com/live1.php?stream=espnpremium"},{n:"TNT Sports",u:"https://streamxhd1.com/live1.php?stream=tntsports"},{n:"ESPN",u:"https://streamxhd1.com/live1.php?stream=espn"},{n:"Fanatiz",u:"https://streamxhd1.com/live1.php?stream=fanatiz1"}]},
-   {t:"17:00",liga:"NBA",cat:"NBA",teams:"Milwaukee Bucks vs Utah Jazz",s:'PRONTO',ch:[{n:"NBA League Pass 2",u:"https://streamxhd1.com/live1.php?stream=nba2"}]},
-   {t:"18:00",liga:"NBA",cat:"NBA",teams:"Orlando Magic vs Cleveland Cavaliers",s:'PRONTO',ch:[{n:"NBA League Pass 3",u:"https://streamxhd1.com/live1.php?stream=nba3"}]},
-   {t:"18:00",liga:"NBA",cat:"NBA",teams:"Washington Wizards vs New York Knicks",s:'PRONTO',ch:[{n:"NBA League Pass 4",u:"https://streamxhd1.com/live1.php?stream=nba4"}]},
-   {t:"18:30",liga:"Liga Colombia",cat:"Fútbol",teams:"Independiente Medellín vs Atlético Nacional",s:'PRONTO',ch:[{n:"Win Sports +",u:"https://streamxhd1.com/live1.php?stream=winplus"}]},
-   {t:"18:30",liga:"Liga Colombia",cat:"Fútbol",teams:"Once Caldas vs Independiente Santa Fe",s:'PRONTO',ch:[{n:"Win Sports",u:"https://streamxhd1.com/live1.php?stream=winsports"}]},
-   {t:"18:30",liga:"MLS",cat:"Fútbol",teams:"Vancouver Whitecaps vs San Jose Earthquakes",s:'PRONTO',ch:[{n:"Apple TV Español",u:"https://streamxhd1.com/live1.php?stream=appletv3"}]},
-   {t:"18:30",liga:"Liga Ascenso Chile",cat:"Fútbol",teams:"San Luis vs Deportes Recoleta",s:'PRONTO',ch:[{n:"TNT Sports Chile",u:"https://streamxhd1.com/live1.php?stream=tntsportschile"}]},
-   {t:"18:30",liga:"Liga Ascenso Chile",cat:"Fútbol",teams:"Deportes Antofagasta vs San Marcos de Arica",s:'PRONTO',ch:[{n:"HBO Max 1",u:"https://streamxhd1.com/live1.php?stream=max1"}]},
-   {t:"19:00",liga:"Copa Centroamericana",cat:"Fútbol",teams:"Alajuelense vs Cartaginés",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney1"}]},
-   {t:"19:00",liga:"NBA",cat:"NBA",teams:"Los Angeles Clippers vs Minnesota Timberwolves",s:'PRONTO',ch:[{n:"NBA League Pass 5",u:"https://streamxhd1.com/live1.php?stream=nba5"}]},
-   {t:"19:00",liga:"NBA",cat:"NBA",teams:"Los Angeles Lakers vs Oklahoma City Thunder",s:'PRONTO',ch:[{n:"NBA League Pass 6",u:"https://streamxhd1.com/live1.php?stream=nba6"}]},
-   {t:"20:00",liga:"Liga Argentina",cat:"Fútbol",teams:"Rosario Central vs Boca Juniors",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney2"},{n:"ESPN Premium",u:"https://streamxhd1.com/live1.php?stream=espnpremium"},{n:"TNT Sports",u:"https://streamxhd1.com/live1.php?stream=tntsports"},{n:"ESPN",u:"https://streamxhd1.com/live1.php?stream=espn"},{n:"Fanatiz",u:"https://streamxhd1.com/live1.php?stream=fanatiz2"},{n:"FOX Deportes USA",u:"https://streamxhd1.com/live1.php?stream=fox_deportes_usa"}]},
-   {t:"20:20",liga:"NFL",cat:"NFL",teams:"Houston Texans vs Pittsburgh Steelers",s:'PRONTO',ch:[{n:"ESPN 2",u:"https://streamxhd1.com/live1.php?stream=espn2"}]},
-   {t:"21:00",liga:"NBA",cat:"NBA",teams:"Sacramento Kings vs Denver Nuggets",s:'PRONTO',ch:[{n:"NBA League Pass 7",u:"https://streamxhd1.com/live1.php?stream=nba7"}]},
-   {t:"21:07",liga:"Liga MX",cat:"Fútbol",teams:"Guadalajara vs Monterrey | Semifinal Vuelta",s:'PRONTO',ch:[{n:"Prime Video",u:"https://streamxhd1.com/live1.php?stream=amazon2"},{n:"Telemundo",u:"https://streamxhd1.com/live1.php?stream=telemundo"},{n:"Universo",u:"https://streamxhd1.com/live1.php?stream=universo"}]},
-   {t:"19:00",liga:"Liga Colombia",cat:"Fútbol",teams:"Deportivo Cali vs América de Cali",s:'FINALIZADO',ch:[{n:"Win Sports",u:"https://streamxhd1.com/live1.php?stream=winsports"}]},
-   {t:"19:00",liga:"Liga Colombia",cat:"Fútbol",teams:"Atlético Bucaramanga vs Millonarios",s:'FINALIZADO',ch:[{n:"Win Sports +",u:"https://streamxhd1.com/live1.php?stream=winplus"}]},
-   {t:"19:00",liga:"Copa AUF Uruguay",cat:"Fútbol",teams:"Nacional vs Juventud | Final",s:'FINALIZADO',ch:[{n:"Evento 3",u:"https://streamxhd1.com/live1.php?stream=evento3"}]},
-   {t:"19:30",liga:"MLS Cup Playoffs",cat:"Fútbol",teams:"New England Revolution vs Columbus Crew",s:'FINALIZADO',ch:[{n:"Apple TV Español",u:"https://streamxhd1.com/live1.php?stream=appletv1"}]},
-   {t:"19:30",liga:"NBA Cup",cat:"NBA",teams:"Boston Celtics vs Detroit Pistons",s:'FINALIZADO',ch:[{n:"Prime Video",u:"https://streamxhd1.com/live1.php?stream=amazon1"},{n:"NBA League Pass 1",u:"https://streamxhd1.com/live1.php?stream=nba1"}]},
-   {t:"20:00",liga:"Boxeo",cat:"Boxeo",teams:"David Benavidez vs Michal Cieslak",s:'FINALIZADO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney9"},{n:"ESPN",u:"https://streamxhd1.com/live1.php?stream=espn"}]},
-   {t:"22:00",liga:"Liga MX",cat:"Fútbol",teams:"Cruz Azul vs Toluca",s:'FINALIZADO',ch:[{n:"Canal 5 MX",u:"https://streamxhd1.com/live1.php?stream=canal5mx"},{n:"TUDN MX",u:"https://streamxhd1.com/live1.php?stream=tudnmx"},{n:"TUDN USA",u:"https://streamxhd1.com/live1.php?stream=tudn_usa"}]},
-   {t:"22:00",liga:"NBA Cup",cat:"NBA",teams:"Memphis Grizzlies vs Portland Trail Blazers",s:'FINALIZADO',ch:[{n:"Prime Video",u:"https://streamxhd1.com/live1.php?stream=amazon2"},{n:"NBA League Pass 2",u:"https://streamxhd1.com/live1.php?stream=nba2"}]}
+   {t:"12:45",liga:"UEFA Champions League",cat:"Fútbol",teams:"Villarreal vs Sabah",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney1"},{n:"ESPN",u:"https://streamxhd1.com/live1.php?stream=espn"},{n:"FOX Sports 1 AR",u:"https://streamxhd1.com/live1.php?stream=fox1ar"},{n:"TUDN USA",u:"https://streamxhd1.com/live1.php?stream=tudn_usa"}]},
+   {t:"12:45",liga:"UEFA Champions League",cat:"Fútbol",teams:"Viking vs Feyenoord",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney2"},{n:"ESPN 2",u:"https://streamxhd1.com/live1.php?stream=espn2"},{n:"ESPN 2 AR",u:"https://streamxhd1.com/live1.php?stream=espn2ar"}]},
+   {t:"15:00",liga:"UEFA Champions League",cat:"Fútbol",teams:"Barcelona vs Manchester City",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney3"},{n:"ESPN",u:"https://streamxhd1.com/live1.php?stream=espn"},{n:"ESPN AR",u:"https://streamxhd1.com/live1.php?stream=espnar"},{n:"TUDN USA",u:"https://streamxhd1.com/live1.php?stream=tudn_usa"}]},
+   {t:"15:00",liga:"UEFA Champions League",cat:"Fútbol",teams:"Manchester United vs RB Leipzig",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney4"},{n:"ESPN 7",u:"https://streamxhd1.com/live1.php?stream=espn7"},{n:"ESPN 2 AR",u:"https://streamxhd1.com/live1.php?stream=espn2ar"}]},
+   {t:"15:00",liga:"UEFA Champions League",cat:"Fútbol",teams:"Bayern Munich vs Slavia Praga",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney5"},{n:"ESPN 2",u:"https://streamxhd1.com/live1.php?stream=espn2"},{n:"FOX Sports 2 AR",u:"https://streamxhd1.com/live1.php?stream=fox2ar"}]},
+   {t:"15:00",liga:"UEFA Champions League",cat:"Fútbol",teams:"Aston Villa vs PSG",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney6"},{n:"ESPN 5",u:"https://streamxhd1.com/live1.php?stream=espn5"},{n:"FOX Sports 1 AR",u:"https://streamxhd1.com/live1.php?stream=fox1ar"}]},
+   {t:"15:00",liga:"UEFA Champions League",cat:"Fútbol",teams:"Roma vs Sporting Lisboa",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney8"},{n:"ESPN 3",u:"https://streamxhd1.com/live1.php?stream=espn3"}]},
+   {t:"15:00",liga:"UEFA Champions League",cat:"Fútbol",teams:"AEK Atenas vs Galatasaray",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney9"},{n:"ESPN 6",u:"https://streamxhd1.com/live1.php?stream=espn6"}]},
+   {t:"15:00",liga:"Championship",cat:"Fútbol",teams:"West Ham vs Middlesbrough",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney10"}]},
+   {t:"17:45",liga:"Torneo BetPlay",cat:"Fútbol",teams:"Real Cartagena vs Envigado",s:'PRONTO',ch:[{n:"Win Sports +",u:"https://streamxhd1.com/live1.php?stream=winplus"},{n:"Win Sports",u:"https://streamxhd1.com/live1.php?stream=winsports"}]},
+   {t:"18:00",liga:"Liga 1",cat:"Fútbol",teams:"Universitario vs Alianza Lima",s:'PRONTO',ch:[{n:"L1 Max",u:"https://streamxhd1.com/live1.php?stream=l1max"}]},
+   {t:"19:00",liga:"NBA Cup",cat:"NBA",teams:"Boston Celtics vs Atlanta Hawks",s:'PRONTO',ch:[{n:"Prime Video",u:"https://streamxhd1.com/live1.php?stream=amazon1"},{n:"NBA League Pass 1",u:"https://streamxhd1.com/live1.php?stream=nba1"}]},
+   {t:"20:15",liga:"Liga Colombia",cat:"Fútbol",teams:"Millonarios vs Deportivo Cali",s:'PRONTO',ch:[{n:"Win Sports +",u:"https://streamxhd1.com/live1.php?stream=winplus"},{n:"Fox Deportes USA",u:"https://stream04.lat/libre/live1.php?stream=fox_deportes_usa"}]},
+   {t:"20:15",liga:"Liga Colombia",cat:"Fútbol",teams:"América de Cali vs Atlético Bucaramanga",s:'PRONTO',ch:[{n:"Win Sports",u:"https://streamxhd1.com/live1.php?stream=winsports"}]},
+   {t:"21:30",liga:"NBA Cup",cat:"NBA",teams:"San Antonio Spurs vs Memphis Grizzlies",s:'PRONTO',ch:[{n:"Prime Video",u:"https://streamxhd1.com/live1.php?stream=amazon2"},{n:"NBA League Pass 2",u:"https://streamxhd1.com/live1.php?stream=nba2"}]},
+   {t:"19:30",liga:"NBA",cat:"NBA",teams:"Charlotte Hornets vs Toronto Raptors",s:'FINALIZADO',ch:[{n:"NBA League Pass 2",u:"https://streamxhd1.com/live1.php?stream=nba2"}]},
    ];
 let evCurrent=null, evFilter='Todos';
 function evRenderSlider(){
