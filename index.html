@@ -554,6 +554,55 @@ body{top:0!important;}
 
 
 <!-- ===== NUEVO BLOQUE 365PERU WEB DESIGN - SLIDER + REPRODUCTOR 100% + WHATSAPP - CREADO 01 NOV 2026 ===== -->
+<!-- ===== PROGRAMACION 365 - NUEVO - DEBAJO DEL BANNER ===== -->
+<section id="programacion-365" style="width:100%;background:#070a12;padding:22px 0 26px;font-family:Inter,system-ui,sans-serif;color:#e2e8f0">
+<style>
+#programacion-365 *{box-sizing:border-box}
+#programacion-365 .prog365-wrap{max-width:1280px;margin:0 auto;padding:0 14px;position:relative}
+#programacion-365 .prog365-head{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin-bottom:14px}
+#programacion-365 .prog365-kicker{display:inline-flex;align-items:center;gap:8px;background:#e50914;color:#fff;font-size:11px;font-weight:900;letter-spacing:1.5px;padding:6px 12px;border-radius:999px;box-shadow:0 0 0 0 rgba(229,9,20,.7);animation:prog365Pulse 1.8s infinite}
+@keyframes prog365Pulse{0%{box-shadow:0 0 0 0 rgba(229,9,20,.55)}70%{box-shadow:0 0 0 12px rgba(229,9,20,0)}100%{box-shadow:0 0 0 0 rgba(229,9,20,0)}}
+#programacion-365 h2{margin:10px 0 0;font-size:clamp(24px,3.2vw,34px);font-weight:900;line-height:1;color:#fff}
+#programacion-365 h2 span{color:#e50914}
+#programacion-365 .prog365-sub{margin:8px 0 0;color:#94a3b8;font-size:13px;line-height:1.6;max-width:640px}
+#programacion-365 .prog365-count{font-size:12px;color:#cbd5e1;background:#111827;border:1px solid #1e293b;padding:8px 12px;border-radius:999px}
+#programacion-365 .prog365-viewport{position:relative}
+#programacion-365 .prog365-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
+#programacion-365 .prog365-track::-webkit-scrollbar{display:none}
+#programacion-365 .prog365-card{flex:0 0 280px;scroll-snap-align:start;background:linear-gradient(160deg,#121a2b,#0a0e16);border:1px solid #1e293b;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-height:250px;transition:.2s}
+#programacion-365 .prog365-card:hover{border-color:#e50914;transform:translateY(-3px)}
+#programacion-365 .prog365-top{padding:16px 16px 0;display:flex;justify-content:space-between;align-items:start}
+#programacion-365 .prog365-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+#programacion-365 .prog365-tag{font-size:10px;font-weight:900;letter-spacing:1px;background:#e50914;color:#fff;padding:5px 9px;border-radius:999px}
+#programacion-365 .prog365-body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+#programacion-365 .prog365-body h3{margin:0;font-size:19px;color:#fff;line-height:1.15}
+#programacion-365 .prog365-body p{margin:8px 0 14px;color:#94a3b8;font-size:12.5px;line-height:1.6;flex:1}
+#programacion-365 .prog365-ligas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+#programacion-365 .prog365-ligas span{font-size:10.5px;font-weight:800;color:#e2e8f0;background:rgba(255,255,255,.06);border:1px solid #232e3a;padding:5px 8px;border-radius:999px}
+#programacion-365 .prog365-btn{border:0;cursor:pointer;background:#e50914;color:#fff;font-weight:900;font-size:13px;padding:12px 14px;border-radius:999px;width:100%}
+#programacion-365 .prog365-btn:hover{background:#ff1e2d}
+#programacion-365 .prog365-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;cursor:pointer;z-index:5;backdrop-filter:blur(8px)}
+#programacion-365 .prog365-prev{left:-4px}
+#programacion-365 .prog365-next{right:-4px}
+#programacion-365 .prog365-hint{text-align:center;color:#64748b;font-size:11px;margin-top:2px}
+@media(max-width:700px){#programacion-365 .prog365-card{flex:0 0 82%;min-height:240px}#programacion-365 .prog365-arrow{display:none}}
+</style>
+<div class="prog365-wrap">
+<div class="prog365-head"><div><span class="prog365-kicker">✦ NUEVO · PROGRAMACIÓN</span><h2>¿Qué quieres ver <span>hoy?</span></h2><p class="prog365-sub">Todo ordenado en un solo lugar. Desliza, elige una sección y toca <b style="color:#fff">Quiero ver</b> para ir directo a su reproductor.</p></div><span class="prog365-count">🟢 5 secciones · Hoy</span></div>
+<div class="prog365-viewport"><button class="prog365-arrow prog365-prev" aria-label="Anterior" onclick="prog365Scroll(-1)">‹</button><div class="prog365-track" id="prog365-track">
+<article class="prog365-card"><div class="prog365-top"><span class="prog365-icon">⚽</span><span class="prog365-tag">EN VIVO</span></div><div class="prog365-body"><h3>Fútbol en Vivo</h3><p>Resumen de hoy: todas las ligas y horarios en un solo reproductor. Toca un evento y mira su canal.</p><div class="prog365-ligas"><span>LaLiga</span><span>Serie A</span><span>Bundesliga</span><span>Ligue 1</span><span>NBA</span></div><button class="prog365-btn" onclick="prog365Go('eventos-hoy-365')">▶ Quiero ver</button></div></article>
+<article class="prog365-card"><div class="prog365-top"><span class="prog365-icon">🎬</span><span class="prog365-tag">ESTRENOS</span></div><div class="prog365-body"><h3>Películas Estrenos</h3><p>Los estrenos más recientes, listos para ver. Elige la película y reproduce sin buscar en toda la página.</p><div class="prog365-ligas"><span>Estrenos</span><span>Acción</span><span>Drama</span><span>Familia</span></div><button class="prog365-btn" onclick="if(typeof openPeliculasEnVivo365==='function'){openPeliculasEnVivo365()}else{prog365Go('bloque-peliculas-slider-365')}">▶ Quiero ver</button></div></article>
+<article class="prog365-card"><div class="prog365-top"><span class="prog365-icon">📼</span><span class="prog365-tag">CLÁSICOS</span></div><div class="prog365-body"><h3>Videos Clásicos / Películas</h3><p>Películas normales y videos clásicos de la primera parte. Reproductor con capítulos, cómodo y ordenado.</p><div class="prog365-ligas"><span>Clásicos</span><span>Capítulos</span><span>Películas</span></div><button class="prog365-btn" onclick="prog365Go('segundo-bloque-peliculas-365')">▶ Quiero ver</button></div></article>
+<article class="prog365-card"><div class="prog365-top"><span class="prog365-icon">🎵</span><span class="prog365-tag">MÚSICA</span></div><div class="prog365-body"><h3>Música</h3><p>Videos musicales y canciones para escuchar mientras navegas. Todo en su reproductor de música.</p><div class="prog365-ligas"><span>Videos</span><span>Covers</span><span>Éxitos</span></div><button class="prog365-btn" onclick="prog365Go('slider-musica-365')">▶ Quiero ver</button></div></article>
+<article class="prog365-card"><div class="prog365-top"><span class="prog365-icon">🎭</span><span class="prog365-tag">DIVERSIÓN</span></div><div class="prog365-body"><h3>Entretenimiento</h3><p>Series, diversión y contenido variado. Entra directo a la sección de entretenimiento.</p><div class="prog365-ligas"><span>Series</span><span>Shows</span><span>Variado</span></div><button class="prog365-btn" onclick="if(typeof abrirEntretenimiento365==='function'){abrirEntretenimiento365()}else{prog365Go('bloque-entretenimiento-365')}">▶ Quiero ver</button></div></article>
+</div><button class="prog365-arrow prog365-next" aria-label="Siguiente" onclick="prog365Scroll(1)">›</button></div>
+<p class="prog365-hint">← Desliza para ver todas las secciones →</p>
+</div>
+<script>
+function prog365Go(id){var el=document.getElementById(id); if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}}
+function prog365Scroll(dir){var tr=document.getElementById('prog365-track'); if(tr){tr.scrollBy({left:dir*296,behavior:'smooth'});}}
+</script>
+</section>
 <section id="bloque-slider-web-365" style="width:100%; background:#080B12; position:relative; overflow:hidden; font-family:Inter,system-ui,sans-serif; border-top:1px solid #1a2233; border-bottom:1px solid #1a2233;">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700;800&family=Inter:wght@700;800;900&display=swap');
@@ -1921,8 +1970,8 @@ function prbToggle365(){
 </style>
 <div class="ev-wrap">
   <div class="ev-head">
-    <div><h2>⚽ Eventos de Hoy <span>• 365Perú</span></h2><p>Miércoles, 09 de diciembre de 2026 · Haz clic en un evento para ver sus canales y reproducirlo.</p></div>
-    <div class="ev-pill"><b>21 eventos · Hoy</b><i>🟢 En vivo / Pronto</i></div>
+    <div><h2>⚽ Eventos de Hoy <span>• 365Perú</span></h2><p>Viernes, 11 de diciembre de 2026 · Haz clic en un evento para ver sus canales y reproducirlo.</p></div>
+    <div class="ev-pill"><b>16 eventos · Hoy</b><i>🟢 En vivo / Pronto</i></div>
   </div>
   <div class="ev-marquee" aria-label="Ligas que se transmiten hoy">
     <div class="ev-track" id="ev-track"></div>
@@ -1951,38 +2000,38 @@ function prbToggle365(){
 </div>
 <script>
 const evLeagues=[
-  {n:"Mundial de Clubes Femenino",c:"l-col",i:"VOL"},
-  {n:"Copa Intercontinental",c:"l-fifa",i:"FIFA"},
-  {n:"UEFA Champions League",c:"l-ucl",i:"UCL"},
+  {n:"Liga Arabia Saudita",c:"l-lib",i:"ARA"},
+  {n:"Mundial Femenino 2027",c:"l-fifa",i:"FIFA"},
+  {n:"Superliga Turquía",c:"l-bun",i:"TUR"},
+  {n:"2. Bundesliga",c:"l-bun",i:"2BUN"},
+  {n:"Next Gen ATP Finals",c:"l-premier",i:"TEN"},
+  {n:"Bundesliga",c:"l-bun",i:"BUN"},
+  {n:"LaLiga Hypermotion",c:"l-laliga",i:"HYP"},
+  {n:"Serie A",c:"l-seriea",i:"ITA"},
+  {n:"Ligue 1",c:"l-ucl",i:"FRA"},
   {n:"LaLiga",c:"l-laliga",i:"LAL"},
   {n:"Championship",c:"l-premier",i:"ENG"},
-  {n:"LaLiga Hypermotion",c:"l-laliga",i:"HYP"},
-  {n:"Amistoso Internacional",c:"l-fifa",i:"AMI"},
-  {n:"Liga Colombia",c:"l-col",i:"COL"},
-  {n:"Liga MX Femenil",c:"l-lib",i:"MXF"}
+  {n:"Liga Ecuador",c:"l-col",i:"ECU"},
+  {n:"NBA",c:"l-arg",i:"NBA"},
+  {n:"Boxeo",c:"l-bun",i:"BOX"}
 ];
 const evData=[
-   {t:"08:00",liga:"Mundial de Clubes Femenino",cat:"Vóley",teams:"VakifBank vs Al Ahly",s:'PRONTO',ch:[{n:"Sportv 2 BR",u:"https://streamxhd1.com/live1.php?stream=sporttvbr2"}]},
-   {t:"11:30",liga:"Mundial de Clubes Femenino",cat:"Vóley",teams:"NEC Red Rockets vs Alianza Lima",s:'PRONTO',ch:[{n:"DSports 2",u:"https://streamxhd1.com/live1.php?stream=dsports2"},{n:"Sportv 2 BR",u:"https://streamxhd1.com/live1.php?stream=sporttvbr2"}]},
-   {t:"12:00",liga:"Copa Intercontinental",cat:"Fútbol",teams:"Palmeiras vs Toluca",s:'PRONTO',ch:[{n:"TUDN MX",u:"https://streamxhd1.com/live1.php?stream=tudnmx"},{n:"Sportv BR",u:"https://streamxhd1.com/live1.php?stream=sporttvbr1"}]},
-   {t:"12:45",liga:"UEFA Champions League",cat:"Fútbol",teams:"Real Betis vs Como",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney1"},{n:"ESPN",u:"https://streamxhd1.com/live1.php?stream=espn"},{n:"ESPN AR",u:"https://streamxhd1.com/live1.php?stream=espnar"},{n:"TUDN USA",u:"https://streamxhd1.com/live1.php?stream=tudn_usa"}]},
-   {t:"12:45",liga:"UEFA Champions League",cat:"Fútbol",teams:"Slovan Bratislava vs Shakhtar Donetsk",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney2"},{n:"ESPN 2",u:"https://streamxhd1.com/live1.php?stream=espn2"},{n:"FOX Sports 1 AR",u:"https://streamxhd1.com/live1.php?stream=fox1ar"}]},
-   {t:"14:00",liga:"LaLiga",cat:"Fútbol",teams:"Rayo Vallecano vs Athletic Club",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney3"},{n:"ESPN Deportes",u:"https://streamxhd1.com/live1.php?stream=espndeportes"}]},
-   {t:"15:00",liga:"Championship",cat:"Fútbol",teams:"Southampton vs Burnley",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney11"}]},
-   {t:"15:00",liga:"UEFA Champions League",cat:"Fútbol",teams:"Arsenal vs Real Madrid",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney4"},{n:"ESPN",u:"https://streamxhd1.com/live1.php?stream=espn"},{n:"FOX Sports 1 AR",u:"https://streamxhd1.com/live1.php?stream=fox1ar"}]},
-   {t:"15:00",liga:"UEFA Champions League",cat:"Fútbol",teams:"Borussia Dortmund vs Inter de Milán",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney5"},{n:"ESPN 3",u:"https://streamxhd1.com/live1.php?stream=espn3"},{n:"ESPN 2 AR",u:"https://streamxhd1.com/live1.php?stream=espn2ar"}]},
-   {t:"15:00",liga:"UEFA Champions League",cat:"Fútbol",teams:"Liverpool vs Porto",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney6"},{n:"ESPN 2",u:"https://streamxhd1.com/live1.php?stream=espn2"},{n:"FOX Sports 2 AR",u:"https://streamxhd1.com/live1.php?stream=fox2ar"},{n:"TUDN USA",u:"https://streamxhd1.com/live1.php?stream=tudn_usa"}]},
-   {t:"15:00",liga:"UEFA Champions League",cat:"Fútbol",teams:"PSV Eindhoven vs Atlético Madrid",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney7"},{n:"ESPN 5",u:"https://streamxhd1.com/live1.php?stream=espn5"},{n:"ESPN AR",u:"https://streamxhd1.com/live1.php?stream=espnar"}]},
-   {t:"15:00",liga:"UEFA Champions League",cat:"Fútbol",teams:"LASK vs Fenerbahçe",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney8"},{n:"ESPN 7",u:"https://streamxhd1.com/live1.php?stream=espn7"}]},
-   {t:"15:00",liga:"UEFA Champions League",cat:"Fútbol",teams:"Stuttgart vs Lille",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney9"},{n:"ESPN 6",u:"https://streamxhd1.com/live1.php?stream=espn6"}]},
-   {t:"15:00",liga:"UEFA Champions League",cat:"Fútbol",teams:"Lens vs Bodø/Glimt",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney10"},{n:"ESPN 4",u:"https://streamxhd1.com/live1.php?stream=espn4"}]},
-   {t:"15:00",liga:"LaLiga Hypermotion",cat:"Fútbol",teams:"FC Andorra vs Mallorca",s:'PRONTO',ch:[{n:"LaLiga Hypermotion 2",u:"https://streamxhd1.com/live1.php?stream=laligahypermotion2"}]},
-   {t:"15:00",liga:"LaLiga Hypermotion",cat:"Fútbol",teams:"Castellón vs Eibar",s:'PRONTO',ch:[{n:"ESPN +",u:"https://streamxhd1.com/live1.php?stream=espnplus1"}]},
-   {t:"15:00",liga:"LaLiga Hypermotion",cat:"Fútbol",teams:"Granada vs Tenerife",s:'PRONTO',ch:[{n:"LaLiga Hypermotion",u:"https://streamxhd1.com/live1.php?stream=laligahypermotion"}]},
-   {t:"18:00",liga:"Amistoso Internacional",cat:"Fútbol",teams:"Perú vs Panamá",s:'PRONTO',ch:[{n:"América TV",u:"https://streamxhd1.com/live1.php?stream=americatv"}]},
-   {t:"19:30",liga:"Liga Colombia",cat:"Fútbol",teams:"Atlético Nacional vs Once Caldas",s:'PRONTO',ch:[{n:"Win Sports",u:"https://streamxhd1.com/live1.php?stream=winsports"}]},
-   {t:"19:30",liga:"Liga Colombia",cat:"Fútbol",teams:"Independiente Santa Fe vs Independiente Medellín",s:'PRONTO',ch:[{n:"Win Sports +",u:"https://streamxhd1.com/live1.php?stream=winplus"}]},
-   {t:"21:07",liga:"Liga MX Femenil",cat:"Fútbol",teams:"Guadalajara vs Monterrey",s:'PRONTO',ch:[{n:"Prime Video",u:"https://streamxhd1.com/live1.php?stream=amazon1"},{n:"Universo",u:"https://streamxhd1.com/live1.php?stream=universo"},{n:"FOX Deportes USA",u:"https://streamxhd1.com/live1.php?stream=fox_deportes_usa"}]},
+   {t:"06:40",liga:"Liga Arabia Saudita",cat:"Fútbol",teams:"Al Qadisiya vs Al Fateh",s:'PRONTO',ch:[{n:"FOX Deportes USA",u:"https://streamxhd1.com/live1.php?stream=fox_deportes_usa"}]},
+   {t:"09:50",liga:"Liga Arabia Saudita",cat:"Fútbol",teams:"Al Kholood vs Al Hilal",s:'PRONTO',ch:[{n:"FOX Deportes USA",u:"https://streamxhd1.com/live1.php?stream=fox_deportes_usa"}]},
+   {t:"11:30",liga:"Mundial Femenino 2027",cat:"Fútbol",teams:"Sorteo Final",s:'PRONTO',ch:[{n:"DSports PE",u:"https://streamxhd1.com/live1.php?stream=dsportspe"}]},
+   {t:"12:00",liga:"Superliga Turquía",cat:"Fútbol",teams:"Çorum FK vs Amedspor",s:'PRONTO',ch:[{n:"Disney",u:"https://streamxhd1.com/live1.php?stream=disney1"}]},
+   {t:"12:30",liga:"2. Bundesliga",cat:"Fútbol",teams:"Magdeburgo vs Núremberg",s:'PRONTO',ch:[{n:"FOX Sports 3 AR",u:"https://streamxhd1.com/live1.php?stream=fox3ar"}]},
+   {t:"12:30",liga:"2. Bundesliga",cat:"Fútbol",teams:"Arminia Bielefeld vs Kaiserslautern",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney2"}]},
+   {t:"13:30",liga:"Next Gen ATP Finals",cat:"Tenis",teams:"Round Robin - Día 3",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney3"},{n:"ESPN 4",u:"https://streamxhd1.com/live1.php?stream=espn4"}]},
+   {t:"14:30",liga:"Bundesliga",cat:"Fútbol",teams:"Hamburgo vs Schalke 04",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney4"},{n:"ESPN 5",u:"https://streamxhd1.com/live1.php?stream=espn5"}]},
+   {t:"14:30",liga:"LaLiga Hypermotion",cat:"Fútbol",teams:"Almería vs Albacete",s:'PRONTO',ch:[{n:"LaLiga Hypermotion",u:"https://streamxhd1.com/live1.php?stream=laligahypermotion"}]},
+   {t:"14:45",liga:"Serie A",cat:"Fútbol",teams:"Udinese vs Frosinone",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney5"},{n:"Universo",u:"https://streamxhd1.com/live1.php?stream=universo"}]},
+   {t:"14:45",liga:"Ligue 1",cat:"Fútbol",teams:"Auxerre vs Toulouse",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney6"}]},
+   {t:"15:00",liga:"LaLiga",cat:"Fútbol",teams:"Elche vs Sevilla",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney7"},{n:"ESPN 2",u:"https://streamxhd1.com/live1.php?stream=espn2"},{n:"ESPN 2 AR",u:"https://streamxhd1.com/live1.php?stream=espn2ar"},{n:"ESPN Deportes",u:"https://streamxhd1.com/live1.php?stream=espndeportes"}]},
+   {t:"15:00",liga:"Championship",cat:"Fútbol",teams:"Bolton Wanderers vs Wrexham",s:'PRONTO',ch:[{n:"ESPN 7",u:"https://streamxhd1.com/live1.php?stream=espn7"}]},
+   {t:"15:30",liga:"Liga Ecuador",cat:"Fútbol",teams:"Mushuc Runa vs Deportivo Cuenca",s:'PRONTO',ch:[{n:"Zapping Sports",u:"https://streamxhd1.com/live1.php?stream=zapping_ec"}]},
+   {t:"20:00",liga:"NBA",cat:"Básquet",teams:"San Antonio Spurs vs Boston Celtics",s:'PRONTO',ch:[{n:"NBA League Pass 1",u:"https://streamxhd1.com/live1.php?stream=nba1"},{n:"Prime Video 1",u:"https://streamxhd1.com/live1.php?stream=amazon1"}]},
+   {t:"20:00",liga:"Boxeo",cat:"Boxeo",teams:"Erik Miloc vs Samuel Avendaño",s:'PRONTO',ch:[{n:"ESPN 2",u:"https://streamxhd1.com/live1.php?stream=espn2"}]},
    ];
 let evCurrent=null, evFilter='Todos';
 function evRenderSlider(){
