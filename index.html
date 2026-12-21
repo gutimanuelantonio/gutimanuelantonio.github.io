@@ -1990,8 +1990,8 @@ function prbToggle365(){
 </style>
 <div class="ev-wrap">
   <div class="ev-head">
-    <div><h2>⚽ Eventos de Hoy <span>• 365Perú</span></h2><p>Jueves, 17 de diciembre de 2026 · Haz clic en un evento para ver sus canales y reproducirlo.</p></div>
-    <div class="ev-pill"><b>30 eventos · Hoy</b><i>🟢 En vivo / Pronto</i></div>
+    <div><h2>⚽ Eventos de Hoy <span>• 365Perú</span></h2><p>Lunes, 21 de diciembre de 2026 · Haz clic en un evento para ver sus canales y reproducirlo.</p></div>
+    <div class="ev-pill"><b>9 eventos · Hoy</b><i>🟢 En vivo / Pronto</i></div>
   </div>
   <div class="ev-marquee" aria-label="Ligas que se transmiten hoy">
     <div class="ev-track" id="ev-track"></div>
@@ -2009,6 +2009,58 @@ function prbToggle365(){
         <span id="ev-copy-msg" style="font-size:12px;color:#22c55e;align-self:center"></span>
       </div>
       <div class="ev-now" id="ev-now-info">Sin canal seleccionado todavía.</div>
+      <!-- ===== CANALES EN VIVO 365 - PEGAR ENLACE AUTORIZADO EN data-url="" ===== -->
+      <style>
+      #canales-vivo-365{margin-top:14px;background:linear-gradient(180deg,#0d1424,#080d18);border:1px solid #1e293b;border-radius:16px;padding:14px}
+      #canales-vivo-365 h3{margin:0;font-size:19px;color:#fff} #canales-vivo-365 h3 span{color:#e50914}
+      #canales-vivo-365 p{margin:5px 0 10px;color:#94a3b8;font-size:12px}
+      #cv365-search{width:100%;box-sizing:border-box;background:#0f172a;border:1px solid #334155;color:#fff;border-radius:10px;padding:10px 12px;outline:none;margin-bottom:12px}
+      .cv365-group{margin:12px 0} .cv365-group>b{display:block;color:#facc15;font-size:12px;letter-spacing:.08em;margin-bottom:7px}
+      .cv365-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+      .cv365-btn{background:#111c30;border:1px solid #263650;color:#e2e8f0;border-radius:12px;padding:11px 9px;cursor:pointer;text-align:left;font-weight:800;font-size:13px;transition:.2s}
+      .cv365-btn:hover{border-color:#e50914;transform:translateY(-1px)} .cv365-btn small{display:block;color:#f87171;font-size:10px;margin-top:4px}
+      @media(max-width:600px){.cv365-grid{grid-template-columns:1fr 1fr}}
+      </style>
+      <div id="canales-vivo-365">
+        <h3>📺 Canales <span>en Vivo</span></h3>
+        <p>Toca un canal y se verá en el reproductor de arriba.</p>
+        <input id="cv365-search" type="search" placeholder="🔎 Buscar canal..." oninput="cv365Filter(this.value)">
+        <div class="cv365-group"><b>ESPN</b><div class="cv365-grid">
+          <button class="cv365-btn" data-url="" onclick="cv365Play(this,'ESPN')">ESPN<small>🔴 EN VIVO</small></button>
+          <button class="cv365-btn" data-url="" onclick="cv365Play(this,'ESPN AR')">ESPN AR<small>🔴 EN VIVO</small></button>
+          <button class="cv365-btn" data-url="" onclick="cv365Play(this,'ESPN 5')">ESPN 5<small>🔴 EN VIVO</small></button>
+        </div></div>
+        <div class="cv365-group"><b>FOX SPORTS</b><div class="cv365-grid">
+          <button class="cv365-btn" data-url="" onclick="cv365Play(this,'FOX Sports AR')">FOX Sports AR<small>🔴 EN VIVO</small></button>
+          <button class="cv365-btn" data-url="" onclick="cv365Play(this,'FOX Deportes USA')">FOX Deportes USA<small>🔴 EN VIVO</small></button>
+        </div></div>
+        <div class="cv365-group"><b>DSPORTS</b><div class="cv365-grid">
+          <button class="cv365-btn" data-url="" onclick="cv365Play(this,'DSports')">DSports<small>🔴 EN VIVO</small></button>
+          <button class="cv365-btn" data-url="" onclick="cv365Play(this,'DSports 2')">DSports 2<small>🔴 EN VIVO</small></button>
+          <button class="cv365-btn" data-url="" onclick="cv365Play(this,'DSports PE')">DSports PE<small>🔴 EN VIVO</small></button>
+          <button class="cv365-btn" data-url="" onclick="cv365Play(this,'DSports CL')">DSports CL<small>🔴 EN VIVO</small></button>
+          <button class="cv365-btn" data-url="" onclick="cv365Play(this,'DSports COL')">DSports COL<small>🔴 EN VIVO</small></button>
+          <button class="cv365-btn" data-url="" onclick="cv365Play(this,'DSports AR')">DSports AR<small>🔴 EN VIVO</small></button>
+        </div></div>
+        <div class="cv365-group"><b>OTROS CANALES</b><div class="cv365-grid">
+          <button class="cv365-btn" data-url="" onclick="cv365Play(this,'LaLiga Hypermotion')">LaLiga Hypermotion<small>🔴 EN VIVO</small></button>
+          <button class="cv365-btn" data-url="" onclick="cv365Play(this,'Universo')">Universo<small>🔴 EN VIVO</small></button>
+        </div></div>
+      </div>
+      <script>
+      function cv365Play(btn,name){
+        var url=(btn.getAttribute('data-url')||'').trim();
+        document.getElementById('ev-now-title').textContent=name;
+        document.getElementById('ev-now-sub').textContent='Canal en vivo · 365Perú';
+        if(!url){document.getElementById('ev-now-info').textContent='⚠️ Falta pegar el enlace autorizado de '+name+' en data-url="" de su botón.';return;}
+        var f=document.getElementById('ev-iframe'); f.src=url;
+        document.getElementById('ev-empty').style.display='none';
+        document.getElementById('ev-now-info').textContent='🔴 Reproduciendo: '+name;
+        if(window.innerWidth<900) document.getElementById('eventos-hoy-365').scrollIntoView({behavior:'smooth'});
+      }
+      function cv365Filter(q){q=q.toLowerCase();document.querySelectorAll('#canales-vivo-365 .cv365-btn').forEach(function(b){b.style.display=b.textContent.toLowerCase().includes(q)?'':'none';});}
+      </script>
+      <!-- ===== FIN CANALES EN VIVO 365 ===== -->
     </div>
     <aside class="ev-menu">
       <div class="ev-menu-head"><strong>📅 Eventos por liga · Horario</strong><span>HOY</span></div>
@@ -2020,46 +2072,24 @@ function prbToggle365(){
 </div>
 <script>
 const evLeagues=[
-  {n:"CONMEBOL Copa Libertadores y Sudamericana 2027",c:"l-lib",i:"LIB"},
-  {n:"Liga Arabia Saudita",c:"l-bun",i:"ARA"},
-  {n:"Copa del Rey",c:"l-laliga",i:"ESP"},
-  {n:"Carabao Cup",c:"l-premier",i:"ENG"},
-  {n:"Conference League",c:"l-ucl",i:"UECL"},
-  {n:"Copa Portugal",c:"l-lib",i:"POR"},
-  {n:"NBA",c:"l-arg",i:"NBA"},
-  {n:"NFL",c:"l-fifa",i:"NFL"},
+  {n:"Saudi Pro League",c:"l-bun",i:"ARA"},
+  {n:"Superliga Turquía",c:"l-ucl",i:"TUR"},
+  {n:"Primeira Liga",c:"l-lib",i:"POR"},
+  {n:"LaLiga Hypermotion",c:"l-laliga",i:"ES"},
+  {n:"Premier League",c:"l-premier",i:"ENG"},
+  {n:"LaLiga",c:"l-laliga",i:"ES"},
+  {n:"CONCACAF Copa de Campeones 2027",c:"l-fifa",i:"CONCACAF"},
 ];
 const evData=[
-   {t:"10:00",liga:"CONMEBOL Copa Libertadores y Sudamericana 2027",cat:"Fútbol",teams:"Sorteo CONMEBOL Copa Libertadores y Sudamericana 2027",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney1"},{n:"ESPN",u:"https://streamxhd1.com/live1.php?stream=espn"}]},
-   {t:"11:00",liga:"Liga Arabia Saudita",cat:"Fútbol",teams:"Al Hilal vs Abha",s:'PRONTO',ch:[{n:"FOX Deportes USA",u:"https://streamxhd1.com/live1.php?stream=fox_deportes_usa"}]},
-   {t:"13:00",liga:"Copa del Rey",cat:"Fútbol",teams:"Cádiz vs Sporting Gijón",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney2"}]},
-   {t:"13:00",liga:"Copa del Rey",cat:"Fútbol",teams:"FC Andorra vs Tenerife",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney3"}]},
-   {t:"15:00",liga:"Copa del Rey",cat:"Fútbol",teams:"Real Ávila vs Real Madrid",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney4"},{n:"ESPN",u:"https://streamxhd1.com/live1.php?stream=espn"},{n:"ESPN AR",u:"https://streamxhd1.com/live1.php?stream=espnar"},{n:"ESPN Deportes",u:"https://streamxhd1.com/live1.php?stream=espndeportes"},{n:"ESPN +",u:"https://streamxhd1.com/live1.php?stream=espnplus1"}]},
-   {t:"15:00",liga:"Copa del Rey",cat:"Fútbol",teams:"Granada vs Athletic Bilbao",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney10"}]},
-   {t:"15:00",liga:"Carabao Cup",cat:"Fútbol",teams:"Fleetwood Town vs Everton",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney9"},{n:"ESPN 4",u:"https://streamxhd1.com/live1.php?stream=espn4"}]},
-   {t:"15:00",liga:"Conference League",cat:"Fútbol",teams:"Ajax vs Getafe",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney5"}]},
-   {t:"15:00",liga:"Conference League",cat:"Fútbol",teams:"Panathinaikos vs Brighton",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney6"},{n:"ESPN 3",u:"https://streamxhd1.com/live1.php?stream=espn3"}]},
-   {t:"15:00",liga:"Conference League",cat:"Fútbol",teams:"Atalanta vs Mjällby",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney7"}]},
-   {t:"15:00",liga:"Conference League",cat:"Fútbol",teams:"Mónaco vs Lincoln Red Imps",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney8"}]},
-   {t:"15:00",liga:"Conference League",cat:"Fútbol",teams:"Estrella Roja vs Trabzonspor",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney11"}]},
-   {t:"15:00",liga:"Conference League",cat:"Fútbol",teams:"SC Braga vs Egnatia",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney12"}]},
-   {t:"15:00",liga:"Conference League",cat:"Fútbol",teams:"Kauno Žalgiris vs Freiburg",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney13"}]},
-   {t:"15:00",liga:"Conference League",cat:"Fútbol",teams:"Twente vs Kairat Almaty",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney14"}]},
-   {t:"15:00",liga:"Conference League",cat:"Fútbol",teams:"Midtjylland vs Hajduk Split",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney15"}]},
-   {t:"15:00",liga:"Conference League",cat:"Fútbol",teams:"Universitatea Craiova vs Copenhague",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney16"}]},
-   {t:"15:00",liga:"Conference League",cat:"Fútbol",teams:"Gent vs Brann",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney17"}]},
-   {t:"15:00",liga:"Conference League",cat:"Fútbol",teams:"Lugano vs Sint-Truiden",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney18"}]},
-   {t:"15:00",liga:"Conference League",cat:"Fútbol",teams:"Pafos vs Hearts",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney19"}]},
-   {t:"15:00",liga:"Conference League",cat:"Fútbol",teams:"Nordsjaelland vs KuPS",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney20"}]},
-   {t:"15:00",liga:"Conference League",cat:"Fútbol",teams:"CSKA Sofia vs Thun",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney21"}]},
-   {t:"15:00",liga:"Conference League",cat:"Fútbol",teams:"Borac Banja Luka vs Riga FC",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney22"}]},
-   {t:"15:00",liga:"Conference League",cat:"Fútbol",teams:"Jablonec vs Iberia 1999",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney23"}]},
-   {t:"15:00",liga:"Conference League",cat:"Fútbol",teams:"Inter Escaldes vs AGF Aarhus",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney24"}]},
-   {t:"15:45",liga:"Copa Portugal",cat:"Fútbol",teams:"Benfica vs Tondela",s:'PRONTO',ch:[{n:"Evento 1",u:"https://streamxhd1.com/live1.php?stream=evento1"}]},
-   {t:"19:00",liga:"NBA",cat:"NBA",teams:"Dallas Mavericks vs Philadelphia 76ers",s:'PRONTO',ch:[{n:"NBA League Pass 1",u:"https://streamxhd1.com/live1.php?stream=nba1"}]},
-   {t:"19:00",liga:"NBA",cat:"NBA",teams:"Portland Trail Blazers vs Indiana Pacers",s:'PRONTO',ch:[{n:"NBA League Pass 2",u:"https://streamxhd1.com/live1.php?stream=nba2"}]},
-   {t:"20:15",liga:"NFL",cat:"NFL",teams:"San Francisco 49ers vs Los Angeles Chargers",s:'PRONTO',ch:[{n:"ESPN 5",u:"https://streamxhd1.com/live1.php?stream=espn5"},{n:"Prime Video 1",u:"https://streamxhd1.com/live1.php?stream=amazon1"}]},
-   {t:"21:00",liga:"NBA",cat:"NBA",teams:"Atlanta Hawks vs Denver Nuggets",s:'PRONTO',ch:[{n:"NBA League Pass 3",u:"https://streamxhd1.com/live1.php?stream=nba3"}]},
+   {t:"09:45",liga:"Saudi Pro League",cat:"Fútbol",teams:"Al Riyadh vs Al Hilal",s:'PRONTO',ch:[{n:"FOX Sports 2 USA",u:"https://streamxhd1.com/live1.php?stream=f2usa"}]},
+   {t:"12:00",liga:"Superliga Turquía",cat:"Fútbol",teams:"Trabzonspor vs Kocaelispor",s:'PRONTO',ch:[{n:"ESPN 5",u:"https://streamxhd1.com/live1.php?stream=espn5"},{n:"FOX Sports AR",u:"https://streamxhd1.com/live1.php?stream=fox1ar"}]},
+   {t:"12:00",liga:"Saudi Pro League",cat:"Fútbol",teams:"Al Ittihad vs Al Shabab",s:'PRONTO',ch:[{n:"FOX Deportes USA",u:"https://streamxhd1.com/live1.php?stream=fox_deportes_usa"}]},
+   {t:"13:45",liga:"Primeira Liga",cat:"Fútbol",teams:"Rio Ave vs Benfica",s:'PRONTO',ch:[{n:"DSports 2",u:"https://streamxhd1.com/live1.php?stream=dsports2"}]},
+   {t:"14:30",liga:"LaLiga Hypermotion",cat:"Fútbol",teams:"Celta Fortuna vs Eldense",s:'PRONTO',ch:[{n:"LaLiga Hypermotion",u:"https://streamxhd1.com/live1.php?stream=laligahypermotion"}]},
+   {t:"15:00",liga:"Premier League",cat:"Fútbol",teams:"Chelsea vs Aston Villa",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney1"},{n:"ESPN",u:"https://streamxhd1.com/live1.php?stream=espn"},{n:"ESPN AR",u:"https://streamxhd1.com/live1.php?stream=espnar"},{n:"Universo",u:"https://streamxhd1.com/live1.php?stream=universo"}]},
+   {t:"15:00",liga:"LaLiga",cat:"Fútbol",teams:"Athletic Club vs Real Betis",s:'PRONTO',ch:[{n:"DSports",u:"https://streamxhd1.com/live1.php?stream=dsports"},{n:"DSports PE",u:"https://streamxhd1.com/live1.php?stream=dsportspe"},{n:"Dsports CL",u:"https://streamxhd1.com/live1.php?stream=dsportscl"},{n:"Dsports COL",u:"https://streamxhd1.com/live1.php?stream=dsportscol"},{n:"Dsports AR",u:"https://streamxhd1.com/live1.php?stream=dsportsar"}]},
+   {t:"15:45",liga:"Primeira Liga",cat:"Fútbol",teams:"Famalicão vs FC Porto",s:'PRONTO',ch:[{n:"DSports 2",u:"https://streamxhd1.com/live1.php?stream=dsports2"}]},
+   {t:"19:00",liga:"CONCACAF Copa de Campeones 2027",cat:"Fútbol",teams:"Sorteo Oficial CONCACAF Copa de Campeones 2027",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney2"}]},
     ];
 let evCurrent=null, evFilter='Todos';
 function evRenderSlider(){
