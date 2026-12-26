@@ -2083,8 +2083,8 @@ function prbToggle365(){
 </style>
 <div class="ev-wrap">
   <div class="ev-head">
-    <div><h2>⚽ Eventos de Hoy <span>• 365Perú</span></h2><p>Miércoles, 23 de diciembre de 2026 · Haz clic en un evento para ver sus canales y reproducirlo.</p></div>
-    <div class="ev-pill"><b>2 eventos · Hoy</b><i>🟢 En vivo / Pronto</i></div>
+    <div><h2>⚽ Eventos de Hoy <span>• 365Perú</span></h2><p>Sábado, 26 de diciembre de 2026 · Haz clic en un evento para ver sus canales y reproducirlo.</p></div>
+    <div class="ev-pill"><b>9 eventos · Hoy</b><i>🟢 En vivo / Pronto</i></div>
   </div>
   <div class="ev-marquee" aria-label="Ligas que se transmiten hoy">
     <div class="ev-track" id="ev-track"></div>
@@ -2143,6 +2143,7 @@ function prbToggle365(){
         <div class="cv365-group"><b>OTROS CANALES</b><div class="cv365-grid">
           <button class="cv365-btn" data-url="https://streamxhd1.com/live1.php?stream=laligahypermotion" onclick="cv365Play(this,'LaLiga Hypermotion')">LaLiga Hypermotion<small>🔴 EN VIVO</small></button>
           <button class="cv365-btn" data-url="https://streamxhd1.com/live1.php?stream=universo" onclick="cv365Play(this,'Universo')">Universo<small>🔴 EN VIVO</small></button>
+          <button class="cv365-btn" data-url="https://streamxhd1.com/live1.php?stream=telemundo" onclick="cv365Play(this,'Telemundo')">Telemundo<small>🔴 EN VIVO</small></button>
         </div></div>
       </div>
       <script>
@@ -2170,12 +2171,19 @@ function prbToggle365(){
 </div>
 <script>
 const evLeagues=[
-  {n:"Euroliga",c:"l-ucl",i:"BAS"},
-  {n:"Supercopa Arabia Saudita - Final",c:"l-seriea",i:"ARA"},
+  {n:"Premier League",c:"l-ucl",i:"ENG"},
+  {n:"Championship",c:"l-seriea",i:"ENG"},
 ];
 const evData=[
-   {t:"11:00",liga:"Euroliga",cat:"Básquet",teams:"Dubai Basketball vs Panathinaikos",s:'PRONTO',ch:[{n:"DSports Plus",u:"https://stream04.xyz/libre/live1.php?stream=dsportsplus"}]},
-   {t:"11:00",liga:"Supercopa Arabia Saudita - Final",cat:"Fútbol",teams:"Al Nassr vs Al Ahli",s:'PRONTO',ch:[{n:"FOX Deportes USA",u:"https://stream04.xyz/libre/live1.php?stream=fox_deportes_usa"}]},
+   {t:"07:30",liga:"Premier League",cat:"Fútbol",teams:"Aston Villa vs Leeds United",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney1"},{n:"ESPN",u:"https://streamxhd1.com/live1.php?stream=espn"},{n:"ESPN AR",u:"https://streamxhd1.com/live1.php?stream=espnar"},{n:"Universo",u:"https://streamxhd1.com/live1.php?stream=universo"}]},
+   {t:"07:30",liga:"Championship",cat:"Fútbol",teams:"Sheffield United vs Middlesbrough",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney2"},{n:"ESPN 5",u:"https://streamxhd1.com/live1.php?stream=espn5"}]},
+   {t:"10:00",liga:"Premier League",cat:"Fútbol",teams:"Everton vs Sunderland",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney3"},{n:"ESPN",u:"https://streamxhd1.com/live1.php?stream=espn"},{n:"Universo",u:"https://streamxhd1.com/live1.php?stream=universo"}]},
+   {t:"10:00",liga:"Premier League",cat:"Fútbol",teams:"Tottenham Hotspur vs Bournemouth",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney4"}]},
+   {t:"10:00",liga:"Premier League",cat:"Fútbol",teams:"Fulham vs Brighton",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney5"},{n:"ESPN AR",u:"https://streamxhd1.com/live1.php?stream=espnar"}]},
+   {t:"10:00",liga:"Premier League",cat:"Fútbol",teams:"Ipswich Town vs Brentford",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney6"}]},
+   {t:"10:00",liga:"Championship",cat:"Fútbol",teams:"Blackburn Rovers vs Birmingham City",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney7"},{n:"ESPN 5",u:"https://streamxhd1.com/live1.php?stream=espn5"}]},
+   {t:"12:30",liga:"Premier League",cat:"Fútbol",teams:"Hull City vs Liverpool",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney8"},{n:"ESPN",u:"https://streamxhd1.com/live1.php?stream=espn"},{n:"ESPN AR",u:"https://streamxhd1.com/live1.php?stream=espnar"},{n:"Telemundo",u:"https://streamxhd1.com/live1.php?stream=telemundo"},{n:"Universo",u:"https://streamxhd1.com/live1.php?stream=universo"}]},
+   {t:"15:00",liga:"Premier League",cat:"Fútbol",teams:"Newcastle United vs Manchester City",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney9"},{n:"ESPN",u:"https://streamxhd1.com/live1.php?stream=espn"},{n:"ESPN AR",u:"https://streamxhd1.com/live1.php?stream=espnar"},{n:"Telemundo",u:"https://streamxhd1.com/live1.php?stream=telemundo"},{n:"Universo",u:"https://streamxhd1.com/live1.php?stream=universo"}]},
     ];
 let evCurrent=null, evFilter='Todos';
 function evRenderSlider(){
