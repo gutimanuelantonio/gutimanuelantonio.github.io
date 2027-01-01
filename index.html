@@ -2096,8 +2096,8 @@ function prbToggle365(){
 </style>
 <div class="ev-wrap">
   <div class="ev-head">
-    <div><h2>⚽ Eventos de Hoy <span>• 365Perú</span></h2><p>Miércoles, 30 de diciembre de 2026 · Haz clic en un evento para ver sus canales y reproducirlo.</p></div>
-    <div class="ev-pill"><b>8 eventos · Hoy</b><i>🟢 En vivo / Pronto</i></div>
+    <div><h2>⚽ Eventos de Hoy <span>• 365Perú</span></h2><p>Viernes, 01 de enero de 2027 · Haz clic en un evento para ver sus canales y reproducirlo.</p></div>
+    <div class="ev-pill"><b>4 eventos · Hoy</b><i>🟢 En vivo / Pronto</i></div>
   </div>
   <div class="ev-marquee" aria-label="Ligas que se transmiten hoy">
     <div class="ev-track" id="ev-track"></div>
@@ -2187,20 +2187,15 @@ function prbToggle365(){
 </div>
 <script>
 const evLeagues=[
+  {n:"Championship",c:"l-ucl",i:"ENG"},
+  {n:"Saudi Pro League",c:"l-seriea",i:"ARA"},
   {n:"Premier League",c:"l-ucl",i:"ENG"},
-  {n:"Fiesta Bowl",c:"l-ucl",i:"FUT"},
-  {n:"Liga Nacional de Básquet",c:"l-seriea",i:"AR"},
 ];
 const evData=[
-   {t:"14:30",liga:"Premier League",cat:"Fútbol",teams:"Newcastle United vs Nottingham Forest",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney1"},{n:"ESPN 2",u:"https://streamxhd1.com/live1.php?stream=espn2"},{n:"ESPN 2 AR",u:"https://streamxhd1.com/live1.php?stream=espn2ar"}]},
-   {t:"14:30",liga:"Premier League",cat:"Fútbol",teams:"Fulham vs Arsenal",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney2"},{n:"ESPN 3",u:"https://streamxhd1.com/live1.php?stream=espn3"}]},
-   {t:"14:30",liga:"Premier League",cat:"Fútbol",teams:"Manchester United vs Sunderland",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney3"}]},
-   {t:"14:30",liga:"Premier League",cat:"Fútbol",teams:"Crystal Palace vs Bournemouth",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney4"},{n:"ESPN 4",u:"https://streamxhd1.com/live1.php?stream=espn4"}]},
-   {t:"14:30",liga:"Premier League",cat:"Fútbol",teams:"Coventry City vs Brentford",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney5"}]},
-   {t:"15:15",liga:"Premier League",cat:"Fútbol",teams:"Aston Villa vs Liverpool",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney6"},{n:"ESPN",u:"https://streamxhd1.com/live1.php?stream=espn"},{n:"ESPN AR",u:"https://streamxhd1.com/live1.php?stream=espnar"},{n:"Universo",u:"https://streamxhd1.com/live1.php?stream=universo"}]},
-   {t:"15:15",liga:"Premier League",cat:"Fútbol",teams:"Ipswich Town vs Chelsea",s:'PRONTO',ch:[{n:"Disney +",u:"https://streamxhd1.com/live1.php?stream=disney7"}]},
-   {t:"19:30",liga:"Fiesta Bowl",cat:"Fútbol",teams:"Miami Hurricanes vs Utah Utes",s:'PRONTO',ch:[{n:"ESPN 4",u:"https://streamxhd1.com/live1.php?stream=espn4"}]},
-   {t:"20:05",liga:"Liga Nacional de Básquet",cat:"Básquet",teams:"AYER · San Martín vs Regatas Corrientes",s:'FINALIZADO',ch:[{n:"TyC Sports",u:"https://streamxhd1.com/live1.php?stream=tycsports"}]},
+   {t:"07:30",liga:"Championship",cat:"Fútbol",teams:"Millwall vs Wolverhampton Wanderers",s:'PRONTO',ch:[{n:"ESPN 5",u:""},{n:"FOX Sports 1 AR",u:""}]},
+   {t:"11:30",liga:"Saudi Pro League",cat:"Fútbol",teams:"Al Nassr vs Al Hilal",s:'PRONTO',ch:[{n:"FOX Deportes USA",u:""}]},
+   {t:"12:30",liga:"Championship",cat:"Fútbol",teams:"Burnley vs Sheffield United",s:'PRONTO',ch:[{n:"ESPN 5",u:""},{n:"FOX Sports 1 AR",u:""}]},
+   {t:"15:00",liga:"Premier League",cat:"Fútbol",teams:"Leeds United vs Everton",s:'PRONTO',ch:[{n:"Disney+",u:""},{n:"ESPN",u:""},{n:"ESPN AR",u:""},{n:"Universo",u:""}]},
     ];
 let evCurrent=null, evFilter='Todos';
 function evRenderSlider(){
