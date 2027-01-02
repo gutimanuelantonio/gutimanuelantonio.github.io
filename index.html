@@ -2105,8 +2105,8 @@ function prbToggle365(){
 </style>
 <div class="ev-wrap">
   <div class="ev-head">
-    <div><h2>⚽ Eventos de Hoy <span>• 365Perú</span></h2><p>Viernes, 01 de enero de 2027 · Haz clic en un evento para ver sus canales y reproducirlo.</p></div>
-    <div class="ev-pill"><b>4 eventos · Hoy</b><i>🟢 En vivo / Pronto</i></div>
+    <div><h2>⚽ Partidos de Hoy <span>• 365Perú</span></h2><p>Sábado, 02 de enero de 2027 · Haz clic en un evento para ver sus canales.</p></div>
+    <div class="ev-pill"><b>23 eventos · Hoy</b><i>🟢 En vivo / Pronto</i></div>
   </div>
   <div class="ev-marquee" aria-label="Ligas que se transmiten hoy">
     <div class="ev-track" id="ev-track"></div>
@@ -2196,15 +2196,37 @@ function prbToggle365(){
 </div>
 <script>
 const evLeagues=[
-  {n:"Championship",c:"l-ucl",i:"ENG"},
-  {n:"Saudi Pro League",c:"l-seriea",i:"ARA"},
+  {n:"Serie A",c:"l-ucl",i:"IT"},
   {n:"Premier League",c:"l-ucl",i:"ENG"},
+  {n:"LaLiga",c:"l-ucl",i:"ES"},
+  {n:"Ligue 1",c:"l-ucl",i:"FRA"},
+  {n:"Saudi Pro League",c:"l-ucl",i:"ARA"},
+  {n:"Primeira Liga",c:"l-ucl",i:"POR"},
 ];
 const evData=[
-   {t:"07:30",liga:"Championship",cat:"Fútbol",teams:"Millwall vs Wolverhampton Wanderers",s:'PRONTO',ch:[{n:"ESPN 5",u:""},{n:"FOX Sports 1 AR",u:""}]},
-   {t:"11:30",liga:"Saudi Pro League",cat:"Fútbol",teams:"Al Nassr vs Al Hilal",s:'PRONTO',ch:[{n:"FOX Deportes USA",u:""}]},
-   {t:"12:30",liga:"Championship",cat:"Fútbol",teams:"Burnley vs Sheffield United",s:'PRONTO',ch:[{n:"ESPN 5",u:""},{n:"FOX Sports 1 AR",u:""}]},
-   {t:"15:00",liga:"Premier League",cat:"Fútbol",teams:"Leeds United vs Everton",s:'PRONTO',ch:[{n:"Disney+",u:""},{n:"ESPN",u:""},{n:"ESPN AR",u:""},{n:"Universo",u:""}]},
+   {t:"06:30",liga:"Serie A",cat:"Fútbol",teams:"Cagliari vs Genoa",s:'PRONTO',ch:[{n:"Disney+",u:""},{n:"ESPN 2",u:""},{n:"ESPN 2 AR",u:""},{n:"Universo",u:""}]},
+   {t:"07:30",liga:"Premier League",cat:"Fútbol",teams:"Brighton vs Manchester United",s:'PRONTO',ch:[{n:"Disney+",u:""},{n:"ESPN",u:""},{n:"ESPN AR",u:""},{n:"Telemundo",u:""}]},
+   {t:"08:00",liga:"LaLiga",cat:"Fútbol",teams:"Rayo Vallecano vs Atlético de Madrid",s:'PRONTO',ch:[{n:"DSports",u:""},{n:"DSports PE",u:""},{n:"DSports CL",u:""},{n:"DSports COL",u:""},{n:"DSports AR",u:""},{n:"ESPN Deportes",u:""}]},
+   {t:"09:00",liga:"Serie A",cat:"Fútbol",teams:"Fiorentina vs Lazio",s:'PRONTO',ch:[{n:"Disney+",u:""},{n:"ESPN 2",u:""},{n:"ESPN 2 AR",u:""},{n:"Universo",u:""}]},
+   {t:"09:00",liga:"Serie A",cat:"Fútbol",teams:"Torino vs Venezia",s:'PRONTO',ch:[{n:"Disney+",u:""}]},
+   {t:"10:00",liga:"Premier League",cat:"Fútbol",teams:"Arsenal vs Ipswich Town",s:'PRONTO',ch:[{n:"Disney+",u:""},{n:"ESPN",u:""},{n:"ESPN AR",u:""}]},
+   {t:"10:00",liga:"Premier League",cat:"Fútbol",teams:"Liverpool vs Coventry City",s:'PRONTO',ch:[{n:"Disney+",u:""},{n:"Telemundo",u:""}]},
+   {t:"10:00",liga:"Premier League",cat:"Fútbol",teams:"Brentford vs Crystal Palace",s:'PRONTO',ch:[{n:"Disney+",u:""}]},
+   {t:"10:00",liga:"Premier League",cat:"Fútbol",teams:"Sunderland vs Hull City",s:'PRONTO',ch:[{n:"Disney+",u:""}]},
+   {t:"10:00",liga:"Premier League",cat:"Fútbol",teams:"Nottingham Forest vs Fulham",s:'PRONTO',ch:[{n:"Disney+",u:""}]},
+   {t:"10:15",liga:"LaLiga",cat:"Fútbol",teams:"Levante vs Valencia",s:'PRONTO',ch:[{n:"DSports",u:""},{n:"DSports PE",u:""},{n:"DSports CL",u:""},{n:"DSports COL",u:""},{n:"DSports AR",u:""},{n:"ESPN Deportes",u:""}]},
+   {t:"11:00",liga:"Ligue 1",cat:"Fútbol",teams:"Brest vs Olympique de Marsella",s:'PRONTO',ch:[{n:"Disney+",u:""},{n:"ESPN 4",u:""}]},
+   {t:"11:30",liga:"Saudi Pro League",cat:"Fútbol",teams:"Al Qadisiya vs Al Khaleej",s:'PRONTO',ch:[{n:"FOX Deportes USA",u:""}]},
+   {t:"12:00",liga:"Serie A",cat:"Fútbol",teams:"Roma vs Frosinone",s:'PRONTO',ch:[{n:"Disney+",u:""},{n:"ESPN 2",u:""},{n:"ESPN 2 AR",u:""},{n:"Telemundo",u:""}]},
+   {t:"12:30",liga:"Premier League",cat:"Fútbol",teams:"Bournemouth vs Aston Villa",s:'PRONTO',ch:[{n:"Disney+",u:""},{n:"ESPN",u:""},{n:"ESPN AR",u:""},{n:"Universo",u:""}]},
+   {t:"12:30",liga:"LaLiga",cat:"Fútbol",teams:"Real Sociedad vs Osasuna",s:'PRONTO',ch:[{n:"Disney+",u:""},{n:"ESPN 3",u:""}]},
+   {t:"14:45",liga:"Serie A",cat:"Fútbol",teams:"Monza vs AC Milan",s:'PRONTO',ch:[{n:"Disney+",u:""},{n:"ESPN 2",u:""},{n:"ESPN 2 AR",u:""},{n:"Telemundo",u:""}]},
+   {t:"15:00",liga:"LaLiga",cat:"Fútbol",teams:"Espanyol vs Barcelona",s:'PRONTO',ch:[{n:"Disney+",u:""},{n:"ESPN",u:""},{n:"ESPN AR",u:""},{n:"ESPN Deportes",u:""},{n:"ESPN+",u:""}]},
+   {t:"15:00",liga:"Ligue 1",cat:"Fútbol",teams:"Mónaco vs Niza",s:'PRONTO',ch:[{n:"Disney+",u:""},{n:"ESPN 3",u:""}]},
+   {t:"15:00",liga:"Ligue 1",cat:"Fútbol",teams:"Lorient vs Auxerre",s:'PRONTO',ch:[{n:"Disney+",u:""}]},
+   {t:"15:00",liga:"Ligue 1",cat:"Fútbol",teams:"Toulouse vs Angers",s:'PRONTO',ch:[{n:"Disney+",u:""}]},
+   {t:"15:00",liga:"Ligue 1",cat:"Fútbol",teams:"Troyes vs Rennes",s:'PRONTO',ch:[{n:"Disney+",u:""}]},
+   {t:"15:30",liga:"Primeira Liga",cat:"Fútbol",teams:"Sporting CP vs Santa Clara",s:'PRONTO',ch:[{n:"DSports",u:""},{n:"DSports PE",u:""},{n:"DSports CL",u:""},{n:"DSports COL",u:""},{n:"DSports AR",u:""}]},
     ];
 let evCurrent=null, evFilter='Todos';
 function evRenderSlider(){
